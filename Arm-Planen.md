@@ -17,7 +17,7 @@ Partnerprojekts `rdf_thalamus_sml`.
 | R0 | Liegt die Hand im Latent? | ja: Zelle der Hand auf eine Zelle genau linear lesbar (0,84; Pixel 0,55) |
 | R1 | Weltmodell P(h, a) → h' | trägt die Hand 4 Schritte weit (0,79 mit Abrollen; echtes Latent 0,88; ohne Modell 0,22) |
 | R2 | Vorausschau im Latent, live | erreicht den Würfel in 97,5 % der Szenen; mehr Vorausschau hilft |
-| R3 | Erfahrung nur von einer Seite des Würfels | auf der nie erlebten Seite live etwa die Hälfte (wach 0,43, Vorausschau 0,50–0,52); auch die Wahrnehmung leidet |
+| R3–R3d | Fertigkeit nur auf einer Seite geübt | ist nur die Fertigkeit einseitig (Bewegung und Erfolg überall erlebt, Wert aus Träumen), erreicht die Vorausschau die nie geübte Seite live zu 0,98 (wach 0,27) |
 
 ## R2: live in MuJoCo
 
@@ -33,13 +33,24 @@ gelernt, ohne Beschriftung der Richtung. Ausgeführt wird die erste Aktion der b
 - Für das wache Netz ist die Aufgabe zu leicht (0,995). Ob sich Planen lohnt, zeigt erst R3: Dort fehlt dem wachen
   Netz die Erfahrung.
 
-## R3: Erfahrung nur von einer Seite
+## R3–R3d: die nie geübte Seite
 
-Gelernt nur mit der Hand rechts vom Würfel, getestet live mit Start links: Alle gelernten Spieler kommen nur in etwa
-der Hälfte der Szenen an (wach 0,43, Vorausschau 0,50–0,52, gesehene Seite 0,87–0,99). Das einseitig trainierte Netz
-trägt die Hand links vom Würfel schon im Latent schlechter (Zelle ±1 0,60 gegen 0,78 beim voll trainierten). Als
-Nächstes wird das getrennt: breite Wahrnehmung, einseitige Handlungs-Erfahrung (R3b) – das Gegenstück zur
-Blick-Studie, in der Träume die nie gesehene Hälfte erreichten.
+Das wache Netz übt nur mit der Hand rechts vom Würfel; getestet wird live mit Start links (je 100 Szenen). Schritt
+für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erlebt hat:
+
+![Nie geübte Seite: waches Netz gegen Vorausschau, R3 bis R3d](images/arm_heldout.png)
+
+- **R3:** Alles einseitig gelernt (Wahrnehmung, Weltmodell, Erfolg, Wert). Etwa die Hälfte kommt an.
+- **R3b:** Die Wahrnehmung (wo ist die Hand) ist auf beiden Seiten gelernt, alles andere einseitig. Das reicht nicht.
+- **R3c:** Dazu kommt das Weltmodell aus Bewegungen beider Seiten, ohne Aufgaben-Signal; der Wert wird im Schlaf durch
+  Wert-Iteration auf Träumen gelernt. Der Weg stimmt jetzt (Abstand am Ende 3,3 statt 6,3 cm), aber der nur rechts
+  gelernte Erfolgs-Kopf erkennt das Ziel von links nicht.
+- **R3d:** Auch der Erfolg („Hand über dem Würfel“) ist auf beiden Seiten erlebt. Die Vorausschau kommt auf der nie
+  geübten Seite so gut an wie der Experte (0,98–1,00 in 4,8 Schritten), das eingeübte Netz nicht (0,27).
+
+Lesart: Aufgabenfreies Bewegen mit Erfolgs-Ereignissen plus Planen im Latent deckt Lagen ab, in denen die eingeübte
+Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen sind die Kontrolle mit einem Monte-Carlo-Wert statt
+Träumen, reines Zufalls-Bewegen und weitere Seeds.
 
 Details: [Logbuch ab 2026-11-30](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md),
 [`PLAN_TRAINER.md`](https://github.com/schmiereck/net_research/blob/main/PLAN_TRAINER.md).
