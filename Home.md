@@ -20,6 +20,7 @@ Kleine, billige Aufgaben sollen vorhersagen, wie ein Netz auf den teuren Roboter
 | [Gelernter Teacher](Gelernter-Teacher) | Kann eine gelernte Regel Backprop ersetzen? (Phase D) | Eine per ES gefundene lokale Regel lernt eine Innen-Aufgabe schneller als Backprop, überträgt sich aber nur begrenzt |
 | [Wach- und Schlafphase](Wach-und-Schlaf) | Lernen aus Träumen im Latent-Space (Phase F) | Träume tragen eine Blick-Kalibrierung in eine nie gesehene Hälfte des Blickfelds: 0,96 statt 0,60, live 0,93 |
 | [Capture-Go](Capture-Go) | Handlungen im Traum bewerten | Weltmodell im Latent trägt das Brett 4 Runden; Bewertung aus Ergebnissen trägt bis zur Grenze der Ziele, Taktik-Modelle sind der Engpass |
+| [Arm: Planen im Latent](Arm-Planen) | Weltmodell und Bewertung im Latent für „Hand zum Würfel“ | Vorausschau im Latent erreicht den Würfel live in MuJoCo zu 97,5 % (waches Netz 99,5 %) |
 
 ## Quellen im Repository
 

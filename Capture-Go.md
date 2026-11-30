@@ -43,6 +43,8 @@ vorhergesagt, das Brett fast ganz.
 
 ## Was für den Roboter übertragbar ist
 
+Geprüft am Arm: [Arm: Planen im Latent](Arm-Planen).
+
 - Ein Weltmodell im Latent, gelernt nur aus eigener Erfahrung, trägt über mehrere Schritte – mit Abrollen im Training.
 - Bewertung nur aus späten Ergebnissen ist durch das Rauschen der eigenen Politik begrenzt.
 - Modelle über Handlungen brauchen eine Ausgabe je Handlung (Karten-Kopf) und echte, nicht gewichtete
