@@ -20,6 +20,7 @@ Partnerprojekts `rdf_thalamus_sml`.
 | R3–R3d | Fertigkeit nur auf einer Seite geübt | ist nur die Fertigkeit einseitig (Bewegung und Erfolg überall erlebt, Wert aus Träumen), erreicht die Vorausschau die nie geübte Seite live zu 0,98 (wach 0,27) |
 | R4 | nur Zufalls-Bewegen (2,7 % Erfolge) | Vorausschau mit Wert aus Träumen 0,93–0,97; Monte-Carlo-Wert 0,36–0,81 |
 | R5 | Planer im Schlaf in einen schnellen Kopf übertragen | ohne Suche auf der nie geübten Seite 0,84 / 0,95 (Lehrer 0,93 / 0,97); aus nur geträumten Zuständen gleich gut |
+| R6 | Tag und Nacht im Wechsel, mit eigener Erfahrung | nie geübte Seite 0,20–0,27 → nach einer Nacht 0,91–0,92 → nach zwei 0,99; geübte Seite bleibt 0,96–1,00 |
 
 ## R2: live in MuJoCo
 
@@ -67,7 +68,26 @@ für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erl
 Lesart: Aufgabenfreies Bewegen mit seltenen Erfolgs-Ereignissen plus ein im Schlaf aus Träumen gelernter Wert und
 Planen im Latent decken Lagen ab, in denen die eingeübte Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Im
 Schlaf wird daraus eine schnelle wache Fertigkeit (R5): der Kreislauf aus [Wach und Schlaf](Wach-und-Schlaf), hier
-für eine nie geübte Lage geschlossen. Offen: Schlaf über mehrere Nächte mit neuer Erfahrung.
+für eine nie geübte Lage geschlossen. R6 zeigt, dass das System sich die nötige Erfahrung selbst holen kann.
+
+## R6: Tag und Nacht im Wechsel
+
+Start wie R3b: Die Wahrnehmung kennt beide Seiten, Bewegung, Erfolg und Fertigkeit sind nur rechts erlebt.
+
+- **Tag:** Das System handelt selbst mit seinem schnellen Kopf D und 30 % zufälligen Aktionen in 2000 frischen
+  Szenen beider Seiten. Aufgezeichnet werden Bilder, eigene Aktionen und das Erfolgs-Ereignis.
+- **Nacht:** Weltmodell, Erfolg und Wert lernen neu aus der geübten Seite plus aller eigenen Erfahrung; der Wert
+  im Schlaf aus Träumen. Dann wird der Planer auf wiederabgespielten Bildern in D übertragen (wie R5).
+
+![R6: Erfolg nach jeder Nacht und am Tag](images/arm_nights.png)
+
+- Am ersten Tag gelingt links nur jede sechste Szene. Das reicht: Nach der ersten Nacht kommt D links zu 0,91–0,92
+  an, nach der zweiten zu 0,99, ohne Suche zur Laufzeit.
+- Die geübte Seite leidet nicht (0,96–1,00 nach jeder Nacht).
+- Am Tag steigt der Erfolg links von 0,14–0,19 auf 0,63–0,65; mehr lässt der Zufallsanteil nicht zu.
+- Das einzige Signal aus der Welt ist das Erfolgs-Ereignis. Die Richtung lernt der Kopf vom eigenen Planer.
+
+Offen: ein Erfolgs-Signal ohne Simulator, mehrere Aufgaben, Vergessen bei wechselnder Welt.
 
 Details: [Logbuch ab 2026-11-30](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md),
 [`PLAN_TRAINER.md`](https://github.com/schmiereck/net_research/blob/main/PLAN_TRAINER.md).
