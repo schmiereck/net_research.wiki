@@ -19,6 +19,7 @@ Partnerprojekts `rdf_thalamus_sml`.
 | R2 | Vorausschau im Latent, live | erreicht den Würfel in 97,5 % der Szenen; mehr Vorausschau hilft |
 | R3–R3d | Fertigkeit nur auf einer Seite geübt | ist nur die Fertigkeit einseitig (Bewegung und Erfolg überall erlebt, Wert aus Träumen), erreicht die Vorausschau die nie geübte Seite live zu 0,98 (wach 0,27) |
 | R4 | nur Zufalls-Bewegen (2,7 % Erfolge) | Vorausschau mit Wert aus Träumen 0,93–0,97; Monte-Carlo-Wert 0,36–0,81 |
+| R5 | Planer im Schlaf in einen schnellen Kopf übertragen | ohne Suche auf der nie geübten Seite 0,84 / 0,95 (Lehrer 0,93 / 0,97); aus nur geträumten Zuständen gleich gut |
 
 ## R2: live in MuJoCo
 
@@ -34,7 +35,7 @@ gelernt, ohne Beschriftung der Richtung. Ausgeführt wird die erste Aktion der b
 - Für das wache Netz ist die Aufgabe zu leicht (0,995). Ob sich Planen lohnt, zeigt erst R3: Dort fehlt dem wachen
   Netz die Erfahrung.
 
-## R3–R4: die nie geübte Seite
+## R3–R5: die nie geübte Seite
 
 Das wache Netz übt nur mit der Hand rechts vom Würfel; getestet wird live mit Start links (je 100 Szenen). Schritt
 für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erlebt hat:
@@ -58,10 +59,15 @@ für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erl
   Folgen treffen den Würfel (vorher 48 %). Mit dem Wert aus Träumen kommt die Vorausschau auf der nie geübten Seite
   trotzdem zu 0,93–0,97 an. Der Monte-Carlo-Wert der Zufalls-Politik zeigt kaum eine Richtung (ein Schritt
   Vorausschau 0,36, drei Schritte 0,81). Hier ist der Schlaf also nötig.
+- **R5 (Planer im Schlaf in den Kopf):** Der Planer beschriftet im Schlaf 30 000 Zustände mit seinem ersten Schritt;
+  ein neuer wacher Kopf lernt sie und ersetzt den einseitig geübten. Zur Laufzeit rechnet er einen Schritt statt 729
+  Folgen und kommt auf der nie geübten Seite zu 0,84 / 0,95 an (Lehrer 0,93 / 0,97). Die Zustände dürfen auch nur
+  geträumt sein (Start auf der geübten Seite, dann zufällige Schritte durch das Weltmodell): 0,84 / 0,94.
 
 Lesart: Aufgabenfreies Bewegen mit seltenen Erfolgs-Ereignissen plus ein im Schlaf aus Träumen gelernter Wert und
-Planen im Latent decken Lagen ab, in denen die eingeübte Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen:
-den Planer im Schlaf in einen schnellen Kopf übertragen (keine Suche zur Laufzeit).
+Planen im Latent decken Lagen ab, in denen die eingeübte Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Im
+Schlaf wird daraus eine schnelle wache Fertigkeit (R5): der Kreislauf aus [Wach und Schlaf](Wach-und-Schlaf), hier
+für eine nie geübte Lage geschlossen. Offen: Schlaf über mehrere Nächte mit neuer Erfahrung.
 
 Details: [Logbuch ab 2026-11-30](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md),
 [`PLAN_TRAINER.md`](https://github.com/schmiereck/net_research/blob/main/PLAN_TRAINER.md).
