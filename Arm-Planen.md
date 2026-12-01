@@ -18,6 +18,7 @@ Partnerprojekts `rdf_thalamus_sml`.
 | R1 | Weltmodell P(h, a) → h' | trägt die Hand 4 Schritte weit (0,79 mit Abrollen; echtes Latent 0,88; ohne Modell 0,22) |
 | R2 | Vorausschau im Latent, live | erreicht den Würfel in 97,5 % der Szenen; mehr Vorausschau hilft |
 | R3–R3d | Fertigkeit nur auf einer Seite geübt | ist nur die Fertigkeit einseitig (Bewegung und Erfolg überall erlebt, Wert aus Träumen), erreicht die Vorausschau die nie geübte Seite live zu 0,98 (wach 0,27) |
+| R4 | nur Zufalls-Bewegen (2,7 % Erfolge) | Vorausschau mit Wert aus Träumen 0,93–0,97; Monte-Carlo-Wert 0,36–0,81 |
 
 ## R2: live in MuJoCo
 
@@ -33,12 +34,12 @@ gelernt, ohne Beschriftung der Richtung. Ausgeführt wird die erste Aktion der b
 - Für das wache Netz ist die Aufgabe zu leicht (0,995). Ob sich Planen lohnt, zeigt erst R3: Dort fehlt dem wachen
   Netz die Erfahrung.
 
-## R3–R3d: die nie geübte Seite
+## R3–R4: die nie geübte Seite
 
 Das wache Netz übt nur mit der Hand rechts vom Würfel; getestet wird live mit Start links (je 100 Szenen). Schritt
 für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erlebt hat:
 
-![Nie geübte Seite: waches Netz gegen Vorausschau, R3 bis R3d](images/arm_heldout.png)
+![Nie geübte Seite: waches Netz gegen Vorausschau, R3 bis R4](images/arm_heldout.png)
 
 - **R3:** Alles einseitig gelernt (Wahrnehmung, Weltmodell, Erfolg, Wert). Etwa die Hälfte kommt an.
 - **R3b:** Die Wahrnehmung (wo ist die Hand) ist auf beiden Seiten gelernt, alles andere einseitig. Das reicht nicht.
@@ -53,8 +54,14 @@ für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erl
   Die Wert-Iteration in Träumen liefert den Wert guten Handelns, der Monte-Carlo-Wert den der halb zufälligen
   Daten-Politik. Ein guter Wert spart Vorausschau.
 
-Lesart: Aufgabenfreies Bewegen mit Erfolgs-Ereignissen plus Planen im Latent deckt Lagen ab, in denen die eingeübte
-Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen ist reines Zufalls-Bewegen (weniger Erfolge auf der nie geübten Seite).
+- **R4 (reines Zufalls-Bewegen):** Weltmodell, Erfolg und Wert lernen nur aus zufälligen Bewegungen; nur 2,7 % der
+  Folgen treffen den Würfel (vorher 48 %). Mit dem Wert aus Träumen kommt die Vorausschau auf der nie geübten Seite
+  trotzdem zu 0,93–0,97 an. Der Monte-Carlo-Wert der Zufalls-Politik zeigt kaum eine Richtung (ein Schritt
+  Vorausschau 0,36, drei Schritte 0,81). Hier ist der Schlaf also nötig.
+
+Lesart: Aufgabenfreies Bewegen mit seltenen Erfolgs-Ereignissen plus ein im Schlaf aus Träumen gelernter Wert und
+Planen im Latent decken Lagen ab, in denen die eingeübte Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen:
+den Planer im Schlaf in einen schnellen Kopf übertragen (keine Suche zur Laufzeit).
 
 Details: [Logbuch ab 2026-11-30](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md),
 [`PLAN_TRAINER.md`](https://github.com/schmiereck/net_research/blob/main/PLAN_TRAINER.md).
