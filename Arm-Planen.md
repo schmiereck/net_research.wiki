@@ -48,9 +48,13 @@ für Schritt wurde breiter, was das System außer der eingeübten Fertigkeit erl
 - **R3d:** Auch der Erfolg („Hand über dem Würfel“) ist auf beiden Seiten erlebt. Die Vorausschau kommt auf der nie
   geübten Seite so gut an wie der Experte (0,98–1,00 in 4,8 Schritten), das eingeübte Netz nicht (0,27).
 
+- **R3e (Kontrollen):** Ein zweiter Seed bestätigt R3d (0,99). Ein Wert aus echten Folgen beider Seiten statt aus
+  Träumen trägt mit drei Schritten Vorausschau genauso (0,99), mit einem Schritt aber schlechter (0,83 gegen 1,00):
+  Die Wert-Iteration in Träumen liefert den Wert guten Handelns, der Monte-Carlo-Wert den der halb zufälligen
+  Daten-Politik. Ein guter Wert spart Vorausschau.
+
 Lesart: Aufgabenfreies Bewegen mit Erfolgs-Ereignissen plus Planen im Latent deckt Lagen ab, in denen die eingeübte
-Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen sind die Kontrolle mit einem Monte-Carlo-Wert statt
-Träumen, reines Zufalls-Bewegen und weitere Seeds.
+Fertigkeit fehlt – das Gegenstück zur Blick-Studie. Offen ist reines Zufalls-Bewegen (weniger Erfolge auf der nie geübten Seite).
 
 Details: [Logbuch ab 2026-11-30](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md),
 [`PLAN_TRAINER.md`](https://github.com/schmiereck/net_research/blob/main/PLAN_TRAINER.md).
