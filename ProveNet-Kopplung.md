@@ -22,6 +22,7 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | K-B v3 | Belegungen nach den Wahrscheinlichkeiten des Lesers gewichtet | Absturz von v2 weg, aber kaum Gewinn über v1 (0,80 gegen 0,79): der Leser irrt mit Zuversicht; Engpass ist die Wahrnehmung |
 | K-B v4 | Leser lernt auf Stellungen gegen den Tiefe-1-Gegner nach | Brett-Lesung dort 0,93 statt 0,81; Orakel-Spieler gegen Tiefe-1 +0,03 bis +0,10, Lücke zum wahren Brett 0,07–0,11 |
 | **K1** | unser Netz schreibt den Brett-Code selbst (Kopie mit Schreib-Kopf, Ende zu Ende) | jedes Brett richtig (1,000); die Vorausschau mit dem Orakel spielt exakt wie auf dem wahren Brett (0,88 / −0,36) |
+| K1 am Arm | besser trainierter Schreiber für die Hand-Zelle | exakte Zelle 0,73 statt 0,66, live aber nicht besser (nie geübt 0,89 gegen 0,91; wahre Zellen 0,96): die Zelle steht nicht eindeutig im Bild |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -48,6 +49,12 @@ Wir messen live in MuJoCo, je 100 Szenen pro Startseite, immer dieselben Szenen:
   über v0. v0 hatte die linke Seite nie gesehen und hielt dort zu früh an.
 - **Unser Planer bleibt knapp vorn.** D nach vier Nächten erreicht 0,99 / 0,99, das Programm aus denselben Daten
   0,97 / 0,96.
+- **K1 am Arm:** Länger und mit eigener Erfahrung trainierte Schreiber treffen die Hand-Zelle öfter exakt (0,73 statt
+  0,66). Live mit v1b ändert sich aber nichts: 0,96–0,98 / 0,89 gegen 0,98 / 0,91 mit dem alten Encoder.
+  - Anders als das Brett steht die Zelle nicht eindeutig im Bild. Liegt die Hand nahe einer Zellgrenze, ist die Seite
+    nicht zu erkennen (Vermutung).
+  - Folgerung: Das Programm sollte auf den Codes synthetisiert werden, die unser Netz tatsächlich schreibt.
+    Das ist der Übergang zu K2.
 
 ## K-B: Capture-Go
 
@@ -110,4 +117,4 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02), K1 am Arm (2026-12-02).
