@@ -19,6 +19,7 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | K-B v1 | Leser meldet unsichere Punkte, nur sichere Züge | abgelehnte Züge fallen auf ein Zehntel, der Ertrag steigt kaum: Engpass ist jetzt die Bewertung auf dem falsch gelesenen Brett |
 | K-B v2 | Taktik pessimistisch über die unsicheren Punkte (jede Belegung) | schadet stark (Zufallsgegner 0,35 statt 0,79): die Hälfte der Züge gilt als Verlust; Unsicherheit braucht Wahrscheinlichkeiten |
 | K-B v3 | Belegungen nach den Wahrscheinlichkeiten des Lesers gewichtet | Absturz von v2 weg, aber kaum Gewinn über v1 (0,80 gegen 0,79): der Leser irrt mit Zuversicht; Engpass ist die Wahrnehmung |
+| K-B v4 | Leser lernt auf Stellungen gegen den Tiefe-1-Gegner nach | Brett-Lesung dort 0,93 statt 0,81; Orakel-Spieler gegen Tiefe-1 +0,03 bis +0,10, Lücke zum wahren Brett 0,07–0,11 |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -86,9 +87,15 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
   - Grund: Der Leser legt auf seine unsicheren Punkte im Median nur 1,3 % Gegenmasse. Seine Fehler macht er mit
     Zuversicht.
   - Ein bewiesenes Orakel kann ein falsch gelesenes Brett nicht retten. Der Engpass ist die Wahrnehmung.
+- **K-B v4: Der Leser lernt nach.**
+  - Der Leser lernt zusätzlich auf Stellungen gegen den Tiefe-1-Gegner. Dort liest er 0,93 statt 0,81 der
+    Bretter richtig, auf der alten Verteilung unverändert.
+  - Alle Orakel-Spieler legen gegen den Tiefe-1-Gegner zu (+0,03 bis +0,10). Die Lücke zum wahren Brett beträgt nur
+    noch 0,07–0,11.
+  - Mit dem besseren Leser bringen die Absicherungen (Maske, Gewichte) kaum noch etwas.
 - **Prüfung:** Im Spiel rechnete das Orakel mit unseren Regeln. ProveNet hat alle 4688 dabei abgefragten Bretter
   durch seinen Kernel gerechnet, die Ausgaben stimmen bit-genau. Die Partien wären mit dem bewiesenen Kernel also
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02).
