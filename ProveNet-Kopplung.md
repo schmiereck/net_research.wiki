@@ -8,7 +8,7 @@ Eingaben (CEGIS, SAT). Die Kopplung setzt solche Programme als eingefrorene Modu
   unseren nicht aus.
 - **v0 legt die Codes von Hand fest:** die Hand-Zelle beim Arm, das Bitbrett bei Capture-Go.
 - **Ziel ist ein gemeinsamer Code-Bus:** Unser Netz lernt, die Codes zu schreiben, die ein Programm braucht (K1,
-  für Capture-Go erreicht), und am Ende finden beide Seiten die Codes gemeinsam (K2).
+  für Capture-Go erreicht), und am Ende finden beide Seiten die Codes gemeinsam (K2, am Arm erreicht).
 
 Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md, Abschnitt 10.
 
@@ -25,6 +25,8 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | K1 am Arm | besser trainierter Schreiber für die Hand-Zelle | exakte Zelle 0,73 statt 0,66, live aber nicht besser (nie geübt 0,89 gegen 0,91; wahre Zellen 0,96): die Zelle steht nicht eindeutig im Bild |
 | K-A v2 | Tabelle auf den Zellen synthetisiert, die unsere Netze schreiben | live weiter 0,98–0,99 / 0,91 (wahre Zellen 0,96): die Lücke liegt im groben Code selbst |
 | K-A v3 | Code mit Zeitkontext (vorige geschriebene Zelle) | live 0,98 / 0,90: hilft nicht; alle Wege über den festen Zellcode landen bei 0,89–0,91 |
+| K2.0 | freier 8- bzw. 16-Bit-Code, von unserem Netz auf den Planer D gelernt | trägt D zu 0,885 / 0,898 (145 / 1917 Codes) |
+| **K2.1** | bewiesene Bit-Entscheidungsbäume (49–97 B) auf dem freien Code | live 0,97–0,98 / 0,96–0,98, Abstand 0,6 cm: besser als jeder feste Zellcode, selbst mit wahren Zellen |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -67,6 +69,31 @@ Wir messen live in MuJoCo, je 100 Szenen pro Startseite, immer dieselben Szenen:
   0,98 / 0,90 heraus, also keine Hilfe: Die vorige Zelle ist so grob und so unsicher wie die aktuelle.
   - Alle billigen Wege über den festen Code sind damit ausgeschöpft.
   - Der nächste Schritt ist K2: Der Code wird gemeinsam gefunden statt vorgegeben.
+
+### K2: gemeinsam gefundene Codes
+
+- **K2.0:** Der Code hat keine vorgegebene Bedeutung mehr.
+  - Unser Encoder schreibt 8 oder 16 Bit. Er lernt sie gemeinsam mit einem kleinen Decoder darauf, die Aktion
+    unseres Planers D zu treffen; D stammt aus eigener Erfahrung (R6).
+  - Der freie Code trägt D zu 0,885 (8 Bit, nur 145 Codes) bzw. 0,898 (16 Bit). Mehr holt auch eine volle Tabelle
+    nicht heraus.
+- **K2.1:** ProveNet synthetisiert darauf kleine Bit-Entscheidungsbäume, 16 oder 32 Knoten (49 oder 97 Byte), bewiesen
+  über alle Codes.
+
+| Programm | geübt | nie geübt | Abstand am Ende |
+|---|---|---|---|
+| Baum 49 B auf 8-Bit-Code | 0,97 | 0,98 | 0,59 cm |
+| Baum 97 B auf 8-Bit-Code | 0,98 | 0,98 | 0,56 cm |
+| Baum 49 B auf 16-Bit-Code | 0,98 | 0,96 | 0,64 cm |
+| Baum 97 B auf 16-Bit-Code | 0,98 | 0,97 | 0,60 cm |
+| fester Zellcode, wahre Zellen | 0,97 | 0,96 | 0,96 cm |
+| fester Zellcode, von uns geschrieben | 0,96–0,99 | 0,89–0,91 | 1,4–1,7 cm |
+| Planer D | 0,99 | 0,99 | |
+
+- **Der frei gelernte Code schlägt jeden festen Code**, selbst den mit wahren Zellen aus dem Simulator.
+- **8 Bit und 49 Byte reichen.** Das bewiesene Programm ist ein winziger Regler auf einem gelernten Merkmal, kein
+  Nachschlagewerk.
+- **Rollen:** Unser Netz übernimmt Wahrnehmung und Bedeutung des Codes, ProveNet die bewiesene Entscheidung.
 
 ## K-B: Capture-Go
 
@@ -129,4 +156,4 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02), K1 am Arm (2026-12-02), K-A v2 (2026-12-02), K-A v3 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02), K1 am Arm (2026-12-02), K-A v2 (2026-12-02), K-A v3 (2026-12-02), K2.0 und K2.1 (2026-12-02).

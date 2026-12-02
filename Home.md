@@ -21,7 +21,7 @@ Kleine, billige Aufgaben sollen vorhersagen, wie ein Netz auf den teuren Roboter
 | [Wach- und Schlafphase](Wach-und-Schlaf) | Lernen aus Träumen im Latent-Space (Phase F) | Träume tragen eine Blick-Kalibrierung in eine nie gesehene Hälfte des Blickfelds: 0,96 statt 0,60, live 0,93 |
 | [Capture-Go](Capture-Go) | Handlungen im Traum bewerten | Weltmodell im Latent trägt das Brett 4 Runden; Bewertung aus Ergebnissen trägt bis zur Grenze der Ziele, Taktik-Modelle sind der Engpass |
 | [Arm: Planen im Latent](Arm-Planen) | Weltmodell und Bewertung im Latent für „Hand zum Würfel“ | Vorausschau im Latent erreicht den Würfel live in MuJoCo zu 97,5 %; auf einer nie geübten Seite 0,98 (eingeübtes Netz 0,27), wenn Bewegung und Erfolg dort erlebt wurden |
-| [Kopplung mit ProveNet](ProveNet-Kopplung) | Bewiesene Programme als eingefrorene Module am diskreten Port | Ein 544-Byte-Programm, aus unserer eigenen Erfahrung synthetisiert, steuert den Arm live auch auf der nie geübten Seite (0,96); ein bewiesenes Taktik-Orakel ersetzt in der Capture-Go-Vorausschau die Regeln; schreibt unser Netz den Brett-Code selbst, spielt sie exakt wie auf dem wahren Brett |
+| [Kopplung mit ProveNet](ProveNet-Kopplung) | Bewiesene Programme als eingefrorene Module am diskreten Port | Ein 544-Byte-Programm, aus unserer eigenen Erfahrung synthetisiert, steuert den Arm live auch auf der nie geübten Seite (0,96); ein bewiesenes Taktik-Orakel ersetzt in der Capture-Go-Vorausschau die Regeln; schreibt unser Netz den Brett-Code selbst, spielt sie exakt wie auf dem wahren Brett; am Arm steuert auf einem frei gelernten 8-Bit-Code ein bewiesener Baum von 49 Byte die Hand zu 0,97 / 0,98 |
 
 ## Quellen im Repository
 
