@@ -1,0 +1,69 @@
+# Kopplung mit ProveNet: bewiesene Programme am diskreten Port
+
+ProveNet ist ein Partnerprojekt. Es synthetisiert kleine Programme und beweist ihre Eigenschaften formal über alle
+Eingaben (CEGIS, SAT). Die Kopplung setzt solche Programme als eingefrorene Module an einen diskreten Port
+(`uint16`) unseres Systems: Unsere Wahrnehmung liefert den Code, das bewiesene Programm rechnet darauf.
+
+- **Getrennte Codebasen:** Ausgetauscht werden nur CSV-Dateien. Wir führen ihren Code nicht aus, ProveNet führt
+  unseren nicht aus.
+- **v0 legt die Codes von Hand fest:** die Hand-Zelle beim Arm, das Bitbrett bei Capture-Go.
+- **Ziel ist ein gemeinsamer Code-Bus:** Unser Netz lernt, die Codes zu schreiben, die ein Programm braucht (K1).
+
+Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md, Abschnitt 10.
+
+| Versuch | Frage | Ergebnis |
+|---|---|---|
+| K-A v0 | Programm Code → Schritt, aus Expertenaktionen nur der geübten Seite | live 0,91 / 0,65 (geübt / nie geübt), mit von uns gelesener Hand-Zelle 0,90 / 0,59 |
+| K-A v1 | dasselbe, aus unserer eigenen Erfahrung (R6-Tage), ohne Experte | live 0,97 / 0,96, mit gelesener Zelle 0,98 / 0,91; schon Tag 1 allein 0,94 / 0,91 |
+| K-B v0 | Taktik-Orakel (legal, Fang, fangende Antworten) in der Capture-Go-Vorausschau | auf dem wahren Brett 0,88 (Regeln 0,89); auf dem aus dem Latent gelesenen Brett 0,77; Kernel bit-genau auf allen 4688 abgefragten Brettern |
+
+## K-A: Arm, Hand zum Würfel
+
+Der Code besteht aus der Zelle der Hand und der Zelle des Würfels in der 16×16-Fovea (Blick auf dem Würfel), dazu
+ein Sondercode für „Hand außer Sicht“. Das Programm wählt einen von 9 Schritten wie in [Arm-Planen](Arm-Planen).
+Es ist jedes Mal ein 12-Bit-Programm von 544 Byte, dessen Eigenschaften über alle 65 536 Codes bewiesen sind.
+
+Wir messen live in MuJoCo, je 100 Szenen pro Startseite, immer dieselben Szenen:
+- **`table`:** Das Programm bekommt die wahren Zellen aus dem Simulator.
+- **`tablenet`:** Die Hand-Zelle liest unser eingefrorenes Netz aus dem Kamerabild.
+
+| Programm | gelernt aus | `table` | `tablenet` |
+|---|---|---|---|
+| v0 | Expertenaktionen, nur geübte Seite | 0,91 / 0,65 | 0,90 / 0,59 |
+| v1a | eigene Erfahrung, Tag 1 von R6 (links 0,16 Erfolg) | 0,94 / 0,91 | 0,89 / 0,89 |
+| v1b | eigene Erfahrung, Tage 1–4 von R6 | 0,97 / 0,96 | 0,98 / 0,91 |
+| zum Vergleich | waches Netz einseitig 0,98 / 0,27–0,32; D nach R6 0,99 / 0,99; Experte 0,99 / 1,00 | | |
+
+- **Die Wahrnehmung kostet wenig:** Mit gelesener Zelle verliert das Programm höchstens 0,06, obwohl unser Netz
+  die Hand nur zu 0,79–0,81 auf eine Zelle genau liest.
+- **Eigene Erfahrung ist besser als der Experte.** Bei v1 sieht ProveNet nur, was unser System selbst erlebt hat:
+  Zelle vorher und nachher, eigene Aktion (auch die zufälligen) und das Erfolgsbit. Daraus baut es ein
+  Übergangsmodell und optimiert darin das Programm auf Erfolg. Auf der nie geübten Seite liegt es damit 0,26–0,32
+  über v0. v0 hatte die linke Seite nie gesehen und hielt dort zu früh an.
+- **Unser Planer bleibt knapp vorn.** D nach vier Nächten erreicht 0,99 / 0,99, das Programm aus denselben Daten
+  0,97 / 0,96.
+
+## K-B: Capture-Go
+
+Das Orakel bekommt zwei 25-Bit-Masken (`me`, `op`) und liefert die legalen Züge, die sofort fangenden Züge und je Zug
+die fangenden Antworten des Gegners. Damit ersetzt es in der Vorausschau aus [Capture-Go](Capture-Go) die gelernten
+Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
+
+| Spieler (Ertrag je 300 Partien gegen den Zufallsgegner) | Seed 0 | Seed 1 |
+|---|---|---|
+| wach | 0,92 | 0,88 |
+| Vorausschau mit den Regeln | 0,93 | 0,85 |
+| Vorausschau mit dem Orakel, wahres Brett | 0,91 | 0,85 |
+| Vorausschau mit dem Orakel, Brett aus dem Latent gelesen | 0,79 | 0,74 |
+
+- **Auf dem wahren Brett ersetzt das Orakel die Regeln vollständig.**
+- **Auf dem gelesenen Brett schadet schon ein falsch gelesener Punkt:** Das Orakel hält dann einen besetzten Punkt
+  für legal. 6 % der Partien endeten mit einem abgelehnten Zug, obwohl der Leser jeden Punkt zu 0,997 trifft.
+- **Nächster Schritt:** ein Leser, der unsichere Punkte meldet. ProveNet schlägt dafür eine dritte Maske
+  `uncertain` vor; `legal & ~uncertain` lässt nur Züge zu, die nie abgelehnt werden.
+- **Prüfung:** Im Spiel rechnete das Orakel mit unseren Regeln. ProveNet hat alle 4688 dabei abgefragten Bretter
+  durch seinen Kernel gerechnet, die Ausgaben stimmen bit-genau. Die Partien wären mit dem bewiesenen Kernel also
+  identisch verlaufen.
+
+Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02).
