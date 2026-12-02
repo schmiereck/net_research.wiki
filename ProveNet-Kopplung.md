@@ -16,6 +16,7 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | K-A v0 | Programm Code → Schritt, aus Expertenaktionen nur der geübten Seite | live 0,91 / 0,65 (geübt / nie geübt), mit von uns gelesener Hand-Zelle 0,90 / 0,59 |
 | K-A v1 | dasselbe, aus unserer eigenen Erfahrung (R6-Tage), ohne Experte | live 0,97 / 0,96, mit gelesener Zelle 0,98 / 0,91; schon Tag 1 allein 0,94 / 0,91 |
 | K-B v0 | Taktik-Orakel (legal, Fang, fangende Antworten) in der Capture-Go-Vorausschau | auf dem wahren Brett 0,88 (Regeln 0,89); auf dem aus dem Latent gelesenen Brett 0,77; Kernel bit-genau auf allen 4688 abgefragten Brettern |
+| K-B v1 | Leser meldet unsichere Punkte, nur sichere Züge | abgelehnte Züge fallen auf ein Zehntel, der Ertrag steigt kaum: Engpass ist jetzt die Bewertung auf dem falsch gelesenen Brett |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -59,11 +60,20 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
 - **Auf dem wahren Brett ersetzt das Orakel die Regeln vollständig.**
 - **Auf dem gelesenen Brett schadet schon ein falsch gelesener Punkt:** Das Orakel hält dann einen besetzten Punkt
   für legal. 6 % der Partien endeten mit einem abgelehnten Zug, obwohl der Leser jeden Punkt zu 0,997 trifft.
-- **Nächster Schritt:** ein Leser, der unsichere Punkte meldet. ProveNet schlägt dafür eine dritte Maske
-  `uncertain` vor; `legal & ~uncertain` lässt nur Züge zu, die nie abgelehnt werden.
+- **K-B v1: Leser mit Unsicherheit.**
+  - Der Leser meldet eine Maske `uncertain`. Ihre Schwelle ist so gewählt, dass 99 % der falsch gelesenen
+    Punkte markiert sind.
+  - Erlaubt sind nur Züge in `legal & ~uncertain`, die auch legal bleiben, wenn man die unsicheren Punkte als
+    Gegner und als leer liest. Das ist ProveNets Vorschlag. `legal & ~uncertain` allein lässt Selbstmordzüge durch,
+    wenn nur ein Nachbar falsch gelesen ist.
+  - Die abgelehnten Züge fallen damit auf ein Zehntel: gegen den Tiefe-1-Gegner 101 / 168 → 12 / 16 je 300
+    Partien.
+  - Der Ertrag steigt aber kaum (Zufallsgegner 0,84 / 0,75 statt 0,79 / 0,74; Tiefe-1 unverändert). Ein falsch
+    gelesener Punkt verfälscht auch die Bewertung, etwa ein übersehenes Atari.
+  - Nächster Schritt: die Unsicherheit auch in `cap` und `reply_cap`.
 - **Prüfung:** Im Spiel rechnete das Orakel mit unseren Regeln. ProveNet hat alle 4688 dabei abgefragten Bretter
   durch seinen Kernel gerechnet, die Ausgaben stimmen bit-genau. Die Partien wären mit dem bewiesenen Kernel also
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02).
