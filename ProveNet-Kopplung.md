@@ -17,6 +17,7 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | K-A v1 | dasselbe, aus unserer eigenen Erfahrung (R6-Tage), ohne Experte | live 0,97 / 0,96, mit gelesener Zelle 0,98 / 0,91; schon Tag 1 allein 0,94 / 0,91 |
 | K-B v0 | Taktik-Orakel (legal, Fang, fangende Antworten) in der Capture-Go-Vorausschau | auf dem wahren Brett 0,88 (Regeln 0,89); auf dem aus dem Latent gelesenen Brett 0,77; Kernel bit-genau auf allen 4688 abgefragten Brettern |
 | K-B v1 | Leser meldet unsichere Punkte, nur sichere Züge | abgelehnte Züge fallen auf ein Zehntel, der Ertrag steigt kaum: Engpass ist jetzt die Bewertung auf dem falsch gelesenen Brett |
+| K-B v2 | Taktik pessimistisch über die unsicheren Punkte (jede Belegung) | schadet stark (Zufallsgegner 0,35 statt 0,79): die Hälfte der Züge gilt als Verlust; Unsicherheit braucht Wahrscheinlichkeiten |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -70,10 +71,18 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
     Partien.
   - Der Ertrag steigt aber kaum (Zufallsgegner 0,84 / 0,75 statt 0,79 / 0,74; Tiefe-1 unverändert). Ein falsch
     gelesener Punkt verfälscht auch die Bewertung, etwa ein übersehenes Atari.
-  - Nächster Schritt: die Unsicherheit auch in `cap` und `reply_cap`.
+- **K-B v2: vorsichtige Taktik.**
+  - Ein Fang zählt nur, wenn er bei jeder Belegung der 6 unsichersten Punkte gelingt. Eine Gefahr zählt, wenn
+    der Gegner bei irgendeiner Belegung fangen kann.
+  - Die Rechnung ist exakt und stimmt bit-genau mit ProveNets Kernel überein.
+  - Das schadet stark: gegen den Zufallsgegner 0,35 statt 0,79, gegen den Tiefe-1-Gegner −0,74 statt −0,53.
+  - Pessimistisch gilt im Mittel die Hälfte der Züge als Verlust, in 36 % der Stellungen sogar alle. Meist liegt
+    das an Belegungen, die der Leser für sehr unwahrscheinlich hält.
+  - Nächster Schritt: die Belegungen nach den Wahrscheinlichkeiten des Lesers gewichten statt nur eine Maske zu
+    benutzen.
 - **Prüfung:** Im Spiel rechnete das Orakel mit unseren Regeln. ProveNet hat alle 4688 dabei abgefragten Bretter
   durch seinen Kernel gerechnet, die Ausgaben stimmen bit-genau. Die Partien wären mit dem bewiesenen Kernel also
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02).
