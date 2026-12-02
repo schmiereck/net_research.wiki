@@ -24,6 +24,7 @@ Austauschformat: `results/provenet/SPEC.md`. Ablauf und Stufen: PLAN_TRAINER.md,
 | **K1** | unser Netz schreibt den Brett-Code selbst (Kopie mit Schreib-Kopf, Ende zu Ende) | jedes Brett richtig (1,000); die Vorausschau mit dem Orakel spielt exakt wie auf dem wahren Brett (0,88 / −0,36) |
 | K1 am Arm | besser trainierter Schreiber für die Hand-Zelle | exakte Zelle 0,73 statt 0,66, live aber nicht besser (nie geübt 0,89 gegen 0,91; wahre Zellen 0,96): die Zelle steht nicht eindeutig im Bild |
 | K-A v2 | Tabelle auf den Zellen synthetisiert, die unsere Netze schreiben | live weiter 0,98–0,99 / 0,91 (wahre Zellen 0,96): die Lücke liegt im groben Code selbst |
+| K-A v3 | Code mit Zeitkontext (vorige geschriebene Zelle) | live 0,98 / 0,90: hilft nicht; alle Wege über den festen Zellcode landen bei 0,89–0,91 |
 
 ## K-A: Arm, Hand zum Würfel
 
@@ -62,6 +63,10 @@ Wir messen live in MuJoCo, je 100 Szenen pro Startseite, immer dieselben Szenen:
     unterscheiden, was der Code nicht unterscheidet.
   - Abhilfe wäre ein Code mit Zeitkontext (vorige Zelle, letzter Schritt) oder ein gemeinsam gefundener Code (K2).
   - Unser Planer im Latent erreicht 0,99 / 0,99.
+- **K-A v3:** Die freien 8 Bit der konstanten Würfel-Zelle tragen die vorige geschriebene Hand-Zelle. Live kommt
+  0,98 / 0,90 heraus, also keine Hilfe: Die vorige Zelle ist so grob und so unsicher wie die aktuelle.
+  - Alle billigen Wege über den festen Code sind damit ausgeschöpft.
+  - Der nächste Schritt ist K2: Der Code wird gemeinsam gefunden statt vorgegeben.
 
 ## K-B: Capture-Go
 
@@ -124,4 +129,4 @@ Taktik-Modelle C und E, die dort der Engpass waren (0,24–0,37).
   identisch verlaufen.
 
 Einträge im [Logbuch](https://github.com/schmiereck/net_research/blob/main/LOGBUCH.md): K-A (2026-12-01),
-K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02), K1 am Arm (2026-12-02), K-A v2 (2026-12-02).
+K-B (2026-12-01), K-B Nachprüfung (2026-12-02), K-A v1 (2026-12-02), K-B v1 (2026-12-02), K-B v2 (2026-12-02), K-B v3 (2026-12-02), K-B v4 (2026-12-02), K1 (2026-12-02), K1 am Arm (2026-12-02), K-A v2 (2026-12-02), K-A v3 (2026-12-02).
